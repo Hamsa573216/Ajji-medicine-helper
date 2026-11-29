@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ajji Medicine Helper</title>
+<style>
+body{font-family:Arial;background:#FFF8E1;text-align:center;padding:20px}
+.box{background:white;padding:20px;border-radius:15px;max-width:400px;margin:auto}
+h1{color:#E65100} button{background:#2E7D32;color:white;border:none;padding:12px 20px;border-radius:10px;font-size:18px;margin:5px}
+input{padding:10px;font-size:16px;width:80%;margin:5px;border-radius:8px;border:1px solid #ccc}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>💊 Ajji Medicine Helper</h1>
+<p>ಅಜ್ಜಿಗೆ ಮಾತ್ರೆ ನೆನಪು ಮಾಡುವ App</p>
+<input id="name" placeholder="ಮಾತ್ರೆ ಹೆಸರು">
+<input id="time" type="time">
+<br>
+<button onclick="add()">+ ಮಾತ್ರೆ ಸೇರಿಸಿ</button>
+<div id="list"></div>
+<h2 id="msg">🙏 ಅಜ್ಜಿ, ಆರೋಗ್ಯವಾಗಿರಿ!</h2>
+<button onclick="speak()">🔊 ಮಾತನಾಡಿ ಹೇಳಿ</button>
+</div>
+<script>
+let meds=[];
+function add(){
+let n=document.getElementById('name').value;
+let t=document.getElementById('time').value;
+if(!n||!t){alert('ಹೆಸರು ಮತ್ತು ಟೈಮ್ ಹಾಕಿ');return}
+meds.push({n,t});
+document.getElementById('list').innerHTML=meds.map(m=>'<div>💊 '+m.n+' - '+m.t+'</div>').join('');
+document.getElementById('name').value='';
+}
+function speak(){
+let u=new SpeechSynthesisUtterance('Ajji, mathre thinni.');
+u.lang='kn-IN'; speechSynthesis.speak(u);
+}
+</script>
+</body>
+</html>
